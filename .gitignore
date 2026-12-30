@@ -55,3 +55,6 @@ desktop.ini
 # ---- Claude Code : réglages locaux ----
 .claude/launch.json
 .claude/settings.local.json
+
+# ---- Dashboard : dépôt Git séparé (bloque Netlify s'il est ajouté ici) ----
+/MDLD_Dashboard/
