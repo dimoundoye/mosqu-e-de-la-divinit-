@@ -35,6 +35,8 @@
   max-width: 34rem;
   font-size: var(--step-1);
   color: var(--on-dark-2);
+  text-align: justify;
+  text-align-last: center;
 }
 
 .actions {

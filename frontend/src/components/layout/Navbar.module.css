@@ -41,7 +41,7 @@
 /* Logo complet de la charte : vert sapin sur clair, blanc sur la vidéo */
 .brand .logo {
   width: auto;
-  height: calc(var(--nav-height) - 0.75rem);
+  height: calc(var(--nav-height) - 0.6rem);
   color: var(--teal);
   transition: color 0.5s var(--ease-out);
 }
@@ -57,14 +57,13 @@
 
 .links {
   display: flex;
-  gap: clamp(0.85rem, -1.6rem + 3vw, 2.1rem);
+  gap: clamp(1.75rem, 0.75rem + 1.8vw, 2.75rem);
 }
 
 .link {
   position: relative;
   display: inline-block;
   padding-block: 0.4rem;
-  /* Taille fixe (16 px) : les huit liens tiennent sur une ligne dès 1360 px */
   font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
@@ -172,8 +171,8 @@
   }
 }
 
-/* Huit liens : la barre complète a besoin de toute la largeur d'un écran de bureau */
-@media (min-width: 1360px) {
+/* Trois liens : la barre complète tient dès la tablette en paysage */
+@media (min-width: 900px) {
   .bar {
     gap: 1rem;
   }

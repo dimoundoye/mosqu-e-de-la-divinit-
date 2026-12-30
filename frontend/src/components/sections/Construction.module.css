@@ -1,92 +1,63 @@
 /* ============================================================
-   Nuit Fondatrice — ciel étoilé, calligraphie dorée
+   Nuit Fondatrice — fond vert à motifs, calligraphie dorée
    ============================================================ */
 .night {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 38%, rgba(234, 186, 16, 0.12), transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% 110%, rgba(18, 62, 67, 0.9), transparent 70%),
-    var(--night);
+  padding-block: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+  background: var(--teal);
   color: var(--on-dark);
 }
 
-/* Champ d'étoiles : petits points qui scintillent */
-.stars,
-.stars::after {
+.nightPattern {
+  opacity: 0.08;
+}
+
+/* Voile vert posé sur les motifs : atténués derrière le texte, visibles vers les bords */
+.night::before {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.8), transparent 60%),
-    radial-gradient(1px 1px at 27% 62%, rgba(255, 255, 255, 0.6), transparent 60%),
-    radial-gradient(1.5px 1.5px at 41% 26%, rgba(240, 205, 92, 0.9), transparent 60%),
-    radial-gradient(1px 1px at 58% 74%, rgba(255, 255, 255, 0.55), transparent 60%),
-    radial-gradient(1px 1px at 66% 14%, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(1.5px 1.5px at 79% 44%, rgba(255, 255, 255, 0.75), transparent 60%),
-    radial-gradient(1px 1px at 88% 82%, rgba(240, 205, 92, 0.7), transparent 60%),
-    radial-gradient(1px 1px at 6% 86%, rgba(255, 255, 255, 0.5), transparent 60%),
-    radial-gradient(1px 1px at 93% 8%, rgba(255, 255, 255, 0.6), transparent 60%),
-    radial-gradient(1px 1px at 35% 92%, rgba(255, 255, 255, 0.45), transparent 60%);
-}
-
-.stars {
-  display: block;
-  animation: twinkle 6s ease-in-out infinite alternate;
-}
-
-.stars::after {
-  content: '';
-  background-position: 37px 53px;
-  transform: scale(1.4);
-  animation: twinkle 7.5s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes twinkle {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.nightPattern {
-  opacity: 0.05;
+  background: radial-gradient(ellipse 60% 90% at 50% 50%, rgba(18, 62, 67, 0.75) 30%, rgba(18, 62, 67, 0.1) 100%);
 }
 
 .nightInner {
   position: relative;
+  z-index: 2;
   display: grid;
   justify-items: center;
-  gap: clamp(1rem, 0.6rem + 1vw, 1.6rem);
+  gap: clamp(0.6rem, 0.5rem + 0.4vw, 0.9rem);
   text-align: center;
 }
 
 .allahu {
-  font-size: clamp(3.4rem, 1.8rem + 6.6vw, 8rem);
+  font-size: var(--t-arabe);
   font-weight: 700;
   line-height: 1.5;
   color: var(--gold);
-  filter: drop-shadow(0 0 28px rgba(234, 186, 16, 0.35));
 }
 
 .nightTitle {
   font-size: var(--h3);
-  letter-spacing: 0.01em;
+  line-height: 1.15;
   color: var(--ivory);
 }
 
 .nightQuote {
-  max-width: 46rem;
+  margin-top: clamp(0.75rem, 0.6rem + 0.7vw, 1.25rem);
+  max-width: 50rem;
   font-family: var(--font-display);
-  font-size: var(--step-2);
+  font-size: var(--t-citation);
+  letter-spacing: -0.015em;
+  font-weight: 500;
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--ivory);
+  text-align: justify;
+  text-align-last: center;
 }
 
 /* ============================================================
@@ -116,18 +87,18 @@
 }
 
 .handsSub {
-  font-size: var(--step--2);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--t-chapeau);
+  line-height: 1.3;
+  font-weight: 500;
   color: var(--gold-deep);
 }
 
 .lead {
   max-width: 34rem;
-  font-size: var(--step-1);
-  line-height: 1.6;
+  font-size: var(--t-texte);
+  line-height: 1.7;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .list {
@@ -139,14 +110,24 @@
 
 .listItem {
   display: grid;
-  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: 0.75rem;
   padding-block: 1rem;
   font-family: var(--font-display);
-  font-size: var(--step-1);
+  font-size: var(--t-texte);
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--ink);
+  text-align: justify;
+}
+
+/* Puce dorée, alignée sur la première ligne du texte */
+.puce {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.4rem;
+  color: var(--gold);
 }
 
 .handsImage {
@@ -170,19 +151,23 @@
   opacity: 0.07;
 }
 
-/* Titre de section, texte juste en dessous */
-.siratHead {
+/* Titre centré au-dessus de la photo, description en dessous : même largeur que la photo
+   (+ marges du conteneur), pour s'aligner sur son bord */
+.siratHead,
+.siratFoot {
   position: relative;
-  display: grid;
-  gap: 1rem;
-  /* même largeur que la photo (+ marges du conteneur) : titre et texte alignés sur son bord */
-  max-width: calc(74rem + 2 * var(--gutter));
-  margin-bottom: var(--block);
+  max-width: calc(60rem + 2 * var(--gutter));
 }
 
-.siratHeadMain {
+.siratHead {
   display: grid;
-  gap: 1.25rem;
+  gap: 0.6rem;
+  text-align: center;
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+.siratFoot {
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
 .siratTitle {
@@ -191,18 +176,30 @@
   color: var(--ivory);
 }
 
+.siratSub {
+  font-size: var(--t-chapeau);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--gold);
+}
+
 .siratText {
   max-width: 60rem;
+  margin-inline: auto;
   font-family: var(--font-display);
-  font-size: var(--step-1);
+  font-size: var(--t-texte);
   font-style: normal;
-  line-height: 1.55;
+  line-height: 1.7;
   color: var(--on-dark-2);
+  text-align: center;
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: balance;
 }
 
 .siratImage {
   width: 100%;
-  max-width: 74rem;
+  max-width: 60rem;
   margin-inline: auto;
 }
 

@@ -40,12 +40,13 @@ export default function Navbar({ overDarkHero = false }) {
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   const onDark = menuOpen || (overDarkHero && !scrolled)
 
-  // Le logo ramène à l'accueil ; déjà sur l'accueil, il remonte en haut.
-  const handleBrand = (event) => {
+  // Le logo et « Accueil » ramènent à l'accueil ; déjà sur l'accueil, ils remontent en haut.
+  const handleHome = (event) => {
     closeMenu()
     if (location.pathname === '/') {
       event.preventDefault()
-      if (lenis) lenis.scrollTo(0, { duration: 1.4 })
+      // Menu mobile ouvert : remontée immédiate, cachée derrière lui (sa fermeture couperait l'animation)
+      if (lenis) lenis.scrollTo(0, menuOpen ? { immediate: true, force: true } : { duration: 1.4 })
       else window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
@@ -58,7 +59,7 @@ export default function Navbar({ overDarkHero = false }) {
         transition={{ duration: 0.55, ease: ease.out }}
       >
         <div className={cx('container', s.bar)}>
-          <Link to="/" className={s.brand} onClick={handleBrand}>
+          <Link to="/" className={s.brand} onClick={handleHome}>
             <Logo variant="full" className={s.logo} label="Mosquée de la Divinité" />
           </Link>
 
@@ -70,6 +71,7 @@ export default function Navbar({ overDarkHero = false }) {
                   <li key={href}>
                     <Link
                       to={href}
+                      onClick={href === '/' ? handleHome : undefined}
                       className={cx(s.link, current && s.active)}
                       aria-current={current ? 'page' : undefined}
                     >
@@ -106,7 +108,7 @@ export default function Navbar({ overDarkHero = false }) {
         </div>
       </motion.header>
 
-      <MobileMenu open={menuOpen} onClose={closeMenu} links={links} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} onHome={handleHome} links={links} />
     </>
   )
 }

@@ -9,6 +9,8 @@ import Img from '../ui/Img'
 import LineReveal from '../ui/LineReveal'
 import Motif from '../ui/Motif'
 import { useT } from '../../utils/useT'
+import { useVieMosquee } from '../../hooks/useVieMosquee'
+import { urlMedia } from '../../service/api'
 import s from './Evenements.module.css'
 
 // ÉVÉNEMENTS — « Un calendrier vivant » : grandes photos verticales qui défilent
@@ -62,7 +64,30 @@ const AUTRES = [
 ]
 
 // Ordre d'affichage : les deux commémorations majeures d'abord.
+// Les événements viennent du dashboard (API /vie-mosquee) ; cette liste sert
+// de repli tant que l'API n'a pas répondu ou si elle est injoignable.
 const EVENTS = [...FEATURED, ...NOCTURNES, ...AUTRES]
+
+// Photos des événements d'origine, livrées avec le site et retrouvées par clé
+const EVENT_IMAGES = {
+  mars: marsImg,
+  juin: juinImg,
+  'laylatul-qadr': laylatImg,
+  maouloud: maouloudImg,
+  octobre: octobreImg,
+  decembre: decembreImg,
+}
+
+/** Événement de l'API -> forme attendue par la carte. */
+function depuisApi(ev) {
+  return {
+    img: ev.image ? urlMedia(ev.image) : EVENT_IMAGES[ev.cle],
+    position: ev.cadrage || undefined,
+    tag: ev.periode || '',
+    title: ev.titre,
+    text: ev.description || '',
+  }
+}
 
 function Arrow({ dir }) {
   return (
@@ -81,6 +106,8 @@ function Arrow({ dir }) {
 
 export default function Evenements() {
   const t = useT()
+  const vie = useVieMosquee()
+  const events = vie?.evenements?.length ? vie.evenements.map(depuisApi) : EVENTS
   const railRef = useRef(null)
   const [edges, setEdges] = useState({ start: true, end: false })
 
@@ -102,6 +129,11 @@ export default function Evenements() {
       window.removeEventListener('resize', measure)
     }
   }, [measure])
+
+  // La liste peut changer quand l'API répond : on remesure les flèches
+  useEffect(() => {
+    measure()
+  }, [events.length, measure])
 
   // Une flèche fait avancer d'une carte
   const step = (dir) => {
@@ -129,10 +161,10 @@ export default function Evenements() {
         </header>
 
         <ul ref={railRef} className={s.rail}>
-          {EVENTS.map((ev) => (
+          {events.map((ev) => (
             <li className={s.card} key={ev.title}>
               <div className={s.media}>
-                <Img src={ev.img} alt={t(ev.title)} position={ev.position} />
+                {ev.img && <Img src={ev.img} alt={t(ev.title)} position={ev.position} />}
               </div>
               <div className={s.text}>
                 <h3 className={s.cardTitle}>{t(ev.title)}</h3>

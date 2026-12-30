@@ -97,7 +97,7 @@ export default function Renovation() {
         </ol>
 
         <Reveal className={s.actions}>
-          <Button to="/renovation" variant="primary" size="lg">
+          <Button to="/renovation" variant="primary">
             {t('En savoir plus sur le projet')}
           </Button>
         </Reveal>

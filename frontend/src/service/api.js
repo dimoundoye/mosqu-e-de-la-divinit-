@@ -60,6 +60,19 @@ export function chargerRenovation() {
   return requete('/renovation')
 }
 
+/** Horaires de prière et événements de l'accueil. Les sections Prier et
+ *  Événements partagent la même requête : une seule part vers l'API. */
+let vieMosqueeEnCours = null
+export function chargerVieMosquee() {
+  if (!vieMosqueeEnCours) {
+    vieMosqueeEnCours = requete('/vie-mosquee').catch((erreur) => {
+      vieMosqueeEnCours = null
+      throw erreur
+    })
+  }
+  return vieMosqueeEnCours
+}
+
 /** Catalogue public. */
 export function chargerProduits(params = {}) {
   const query = new URLSearchParams(

@@ -31,6 +31,8 @@ const PERMISSIONS = [
   'produits.supprimer',
   'renovation.lire',
   'renovation.ecrire',
+  'contenu.lire',
+  'contenu.ecrire',
 ]
 
 async function nombreAdminsActifs(saufId = null) {

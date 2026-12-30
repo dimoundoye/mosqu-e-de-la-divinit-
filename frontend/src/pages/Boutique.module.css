@@ -22,6 +22,7 @@
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 /* ============================================================
@@ -188,6 +189,7 @@
   font-size: var(--step--1);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .priceRow {
@@ -486,6 +488,8 @@
   max-width: 30ch;
   font-size: var(--step--1);
   color: var(--ink-2);
+  text-align: justify;
+  text-align-last: center;
 }
 
 /* ============================================================
@@ -546,6 +550,7 @@
 .signProduct p {
   font-size: var(--step--1);
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .signRight {
@@ -566,6 +571,7 @@
   font-weight: 500;
   line-height: 1.15;
   color: var(--ivory);
+  text-align: justify;
 }
 
 .quoteSub {
@@ -598,6 +604,7 @@
 .point p {
   font-size: var(--step--1);
   color: var(--on-dark-2);
+  text-align: justify;
 }
 
 /* ============================================================
@@ -671,6 +678,7 @@
 .logiItem span {
   font-size: var(--step--1);
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .form {

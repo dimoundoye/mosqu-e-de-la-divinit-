@@ -12,7 +12,7 @@ import { useT } from '../../utils/useT'
 import s from './MobileMenu.module.css'
 
 // Menu plein écran pour mobile et tablette.
-export default function MobileMenu({ open, onClose, links }) {
+export default function MobileMenu({ open, onClose, onHome, links }) {
   const t = useT()
   const lenis = useLenis()
   const location = useLocation()
@@ -65,7 +65,7 @@ export default function MobileMenu({ open, onClose, links }) {
                         <Link
                           ref={index === 0 ? firstLink : undefined}
                           to={href}
-                          onClick={onClose}
+                          onClick={href === '/' ? onHome : onClose}
                           className={cx(s.link, current && s.active)}
                           aria-current={current ? 'page' : undefined}
                         >

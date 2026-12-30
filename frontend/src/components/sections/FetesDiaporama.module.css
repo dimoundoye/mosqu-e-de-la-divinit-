@@ -1,0 +1,150 @@
+/* Diaporama bord à bord : photo plein cadre qui sort du blanc de la page */
+.diaporama {
+  position: relative;
+  height: clamp(36rem, 88vh, 54rem);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ivory);
+  touch-action: pan-y;
+}
+
+/* Fondu enchaîné : la photo sortante reste pleine jusqu'à la fin du passage */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0s 1.1s,
+    visibility 0s 1.1s;
+}
+
+.active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.1s ease;
+}
+
+.slide .photo {
+  position: absolute;
+  top: 2px; /* aucun liseré de photo au-dessus du voile blanc */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 2px);
+  object-position: 50% var(--cadrage, 50%);
+  scale: var(--zoom, 1);
+  transform-origin: 50% 100%;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff 0%, #fff 5%, rgba(255, 255, 255, 0.86) 20%, rgba(255, 255, 255, 0.72) 42%, rgba(255, 255, 255, 0.2) 62%, rgba(255, 255, 255, 0) 76%);
+}
+
+.voileLong {
+  background: linear-gradient(180deg, #fff 0%, #fff 5%, rgba(255, 255, 255, 0.88) 20%, rgba(255, 255, 255, 0.78) 58%, rgba(255, 255, 255, 0.2) 78%, rgba(255, 255, 255, 0) 90%);
+}
+
+.texte {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding-top: clamp(3rem, 9vh, 6rem);
+  text-align: center;
+  color: var(--teal);
+}
+
+.arabe {
+  font-size: var(--t-arabe-petit);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.nom {
+  font-family: var(--font-title);
+  font-size: var(--h2);
+  line-height: 1.06;
+}
+
+.sousTitre {
+  font-size: var(--t-chapeau);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.heure {
+  font-size: var(--t-texte);
+  font-weight: 600;
+}
+
+.description {
+  max-width: 40rem;
+  font-size: var(--t-texte);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance; /* centré, sans mot coupé ni mot seul sur la dernière ligne */
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* ---- Flèches ---- */
+.fleche {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--ivory);
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.fleche svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.fleche:hover {
+  background: var(--teal-2);
+}
+
+.precedent {
+  left: var(--gutter);
+}
+
+.suivant {
+  right: var(--gutter);
+}
+
+@media (min-width: 900px) {
+  .fleche {
+    top: 50%;
+    bottom: auto;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 699px) {
+  .diaporama {
+    height: clamp(34rem, 80svh, 42rem);
+  }
+
+  .slide .photo {
+    object-position: var(--cadrage-mobile, 50%) 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .active {
+    transition: none;
+  }
+}

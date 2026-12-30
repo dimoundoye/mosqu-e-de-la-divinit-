@@ -38,7 +38,16 @@ export const SOCIAL_LINKS = [
   { Icon: FaSnapchat, label: 'Snapchat', url: 'https://www.snapchat.com/@mosqueedivinite' },
 ]
 
-// Navigation du footer : libellé + ancre
+// Navigation du footer sur l'accueil : toutes ses sections, dans l'ordre de la page
+export const FOOTER_SECTIONS = [
+  ['Accueil', '#hero'], ['Histoire', '#histoire'], ['Sangabi', '#sangabi'],
+  ['Construction', '#construction'], ['Visiter', '#visiter'], ['Exposition', '#exposition'],
+  ['Le Fil du Temps', '#timeline'], ['Prier', '#prier'], ['Événements', '#evenements'],
+  ['Le Message', '#message'], ['Communauté', '#communaute'],
+  ['Rénovation', '#renovation'], ['Boutique', '#boutique'],
+]
+
+// Navigation du footer sur les autres pages : libellé + ancre
 export const FOOTER_NAV = [
   ['Histoire', '#histoire'], ['Visiter', '#visiter'], ['Prier', '#prier'],
   ['Le Message', '#message'], ['Communauté', '#communaute'],

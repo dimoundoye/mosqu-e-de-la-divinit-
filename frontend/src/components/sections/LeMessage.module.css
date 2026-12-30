@@ -32,7 +32,9 @@
 }
 
 .lead {
-  font-size: var(--step-1);
+  font-size: var(--t-chapeau);
+  line-height: 1.3;
+  font-weight: 500;
   color: var(--on-dark-2);
 }
 
@@ -44,7 +46,8 @@
 .pillar {
   display: grid;
   align-content: start;
-  gap: 1.5rem;
+  gap: 1.1rem;
+  text-align: center; /* titres et textes centrés sous l'image */
 }
 
 /* ---- Le ciel de chaque vision ---- */
@@ -86,7 +89,7 @@
 .ar {
   position: relative;
   font-family: var(--font-arabic);
-  font-size: clamp(3.4rem, 2.2rem + 3.6vw, 5.6rem);
+  font-size: var(--t-arabe);
   font-weight: 700;
   line-height: 1.6;
   white-space: nowrap;
@@ -107,9 +110,9 @@
 }
 
 .translit {
-  font-size: var(--step--1);
+  font-size: var(--t-etiquette);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0.85;
 }
@@ -118,11 +121,13 @@
   color: var(--gold-soft);
 }
 
-/* ---- Paroles du khalife puis sens du pilier ---- */
+/* ---- Sens du pilier puis paroles du khalife ---- */
 .quote p {
-  font-size: var(--step-0);
+  font-size: var(--t-carte);
   line-height: 1.6;
   color: var(--on-dark-2);
+  text-align: justify;
+  text-align-last: center;
 }
 
 .meaning {
@@ -132,28 +137,37 @@
 
 .name {
   font-size: var(--h3);
-  line-height: 1;
+  line-height: 1.15;
   color: var(--ivory);
 }
 
 .trans {
-  font-size: var(--step--2);
+  font-size: var(--t-etiquette);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-soft);
 }
 
 .body {
-  margin-top: 0.4rem;
-  font-size: var(--step-1);
-  line-height: 1.5;
+  margin-top: 0.25rem;
+  font-size: var(--t-carte);
+  line-height: 1.6;
   color: var(--on-dark-2);
+  text-align: justify;
+  text-align-last: center;
 }
 
 @media (min-width: 960px) {
   .pillars {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gutter);
+  }
+
+  /* Citations alignées d'une colonne à l'autre */
+  .pillar {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 1.1rem;
   }
 }

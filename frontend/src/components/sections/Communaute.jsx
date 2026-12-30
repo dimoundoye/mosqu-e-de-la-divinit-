@@ -1,4 +1,4 @@
-﻿import actionNdogou from '../../assets/photo/Korite.jpg'
+import actionNdogou from '../../assets/photo/Korite.jpg'
 import actionSchool from '../../assets/photo/Fayfaat.jpg'
 import actionBlood from '../../assets/photo/1er Octobre.jpg'
 import actionMedical from '../../assets/photo/659156031_18319742143264052_4431240640787869140_n.jpg'
@@ -6,6 +6,7 @@ import actionSetSetal from '../../assets/photo/Journées prieres.jpg'
 import actionSolidarity from '../../assets/photo/Exposition-2.jpg'
 import Img from '../ui/Img'
 import LineReveal from '../ui/LineReveal'
+import Pattern from '../ui/Pattern'
 import Reveal from '../ui/Reveal'
 import { useT } from '../../utils/useT'
 import s from './Communaute.module.css'
@@ -49,13 +50,15 @@ const ACTIONS = [
   }
 ]
 
-// COMMUNAUTÉ — actions communautaires menées toute l'année
+// COMMUNAUTÉ — actions communautaires menées toute l'année :
+// titre centré sur le motif de la charte, blocs blancs photo + texte, deux par ligne
 export default function Communaute() {
   const t = useT()
 
   return (
     <section id="communaute" className={s.section} aria-labelledby="communaute-title">
-      <div className="container">
+      <Pattern fade="top" tile={440} className={s.pattern} />
+      <div className={`container ${s.inner}`}>
         <header className={s.head}>
           <LineReveal as="h2" id="communaute-title" className={s.title}>
             <span>{t('Actions communautaires')}</span>

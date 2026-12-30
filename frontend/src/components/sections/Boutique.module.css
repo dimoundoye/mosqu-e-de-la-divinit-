@@ -61,8 +61,8 @@
 }
 
 .name {
-  font-size: var(--step-2);
-  line-height: 1.1;
+  font-size: var(--h3);
+  line-height: 1.15;
   color: var(--teal);
 }
 

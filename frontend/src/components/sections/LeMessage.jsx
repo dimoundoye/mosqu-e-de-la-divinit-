@@ -96,14 +96,14 @@ export default function LeMessage() {
                 <Calligraphy text={p.ar} dotUnder={p.dotUnder} />
                 <p className={s.translit}>{p.translit}</p>
               </div>
-              <blockquote className={s.quote}>
-                <p>« {t(p.quote)} »</p>
-              </blockquote>
               <div className={s.meaning}>
                 <h3 className={s.name}>{p.name}</h3>
                 <p className={s.trans}>{t(p.trans)}</p>
                 <p className={s.body}>{t(p.body)}</p>
               </div>
+              <blockquote className={s.quote}>
+                <p>« {t(p.quote)} »</p>
+              </blockquote>
             </li>
           ))}
         </ol>

@@ -57,6 +57,9 @@
   /* ---- Typographie ---- */
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: var(--font-sans);
+  /* Mêmes polices que mosqueedeladivinite.org, en capitales */
+  --font-title: 'Alata', var(--font-sans);
+  --font-subtitle: 'Antic', var(--font-sans);
   --font-arabic: 'Noto Naskh Arabic', 'Traditional Arabic', serif;
 
   /* Échelle du nombre d'or (φ = 1,618) sur une base de 20 px :
@@ -73,10 +76,21 @@
   --step-5: clamp(2.2rem, 1.51rem + 2.95vw, 4.16rem); /* 52 × √φ : 35 → 67 px */
   --step-6: clamp(2.5rem, 1.52rem + 4.2vw, 5.29rem); /* 52 × φ : 40 → 85 px */
 
-  /* Hiérarchie des titres : chaque niveau = le niveau inférieur × φ */
+  /* Hiérarchie des titres : du titre de page au sous-titre */
   --h1: var(--step-6); /* 84 px : grand titre de page */
   --h2: var(--step-4); /* 52 px : titre de section */
-  --h3: var(--step-2); /* 32 px : sous-titre */
+  --h3: var(--step-1); /* 25 px : sous-titre (cartes, étapes, blocs) */
+
+  /* Un rôle = une taille, dans toutes les sections de l'accueil */
+  --t-chapeau: var(--step-1); /* 25 px : ligne d'accroche sous un titre */
+  --t-citation: var(--step-1); /* 25 px : citation mise en avant */
+  --espace-citation: clamp(2.25rem, 1.7rem + 2.2vw, 4rem); /* espace au-dessus d’une citation */
+  --t-texte: var(--step-0); /* 20 px : paragraphe */
+  --t-carte: var(--step--1); /* 16 px : texte de carte, en colonnes */
+  --t-etiquette: var(--step--2); /* 15 px : étiquette en capitales */
+  --t-chiffre: var(--step-3); /* 41 px : année, horaire */
+  --t-arabe: clamp(2.6rem, 1.9rem + 3vw, 4.5rem); /* 72 px : calligraphie mise en avant */
+  --t-arabe-petit: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); /* 44 px : calligraphie de carte */
 
   /* ---- Espacements & grille ---- */
   --gutter: clamp(1.15rem, 0.5rem + 2.6vw, 2.75rem);
@@ -84,7 +98,7 @@
   --section: clamp(3rem, 2.2rem + 3vw, 5.25rem);
   --block: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem);
   --max-width: 1440px;
-  --nav-height: 4.75rem;
+  --nav-height: clamp(5.5rem, 5.3rem + 0.8vw, 6.25rem); /* la taille du logo en dépend */
   --radius-sm: 8px;
   --radius: 16px;
   --radius-lg: 26px;
@@ -101,6 +115,6 @@
 
 @media (max-width: 1023px) {
   :root {
-    --nav-height: 4.25rem;
+    --nav-height: 5.25rem;
   }
 }

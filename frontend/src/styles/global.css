@@ -64,16 +64,21 @@ ol {
   list-style: none;
 }
 
-/* Titres : Poppins de la charte, graisse forte et approche resserrée */
+/* Titres (h1, h2) en Alata et sous-titres (h3) en Antic, en capitales grasses */
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-title);
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
+  text-transform: uppercase;
   color: inherit;
   text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-subtitle);
 }
 
 h4,
@@ -84,7 +89,7 @@ h6 {
   color: inherit;
 }
 
-/* Mot d'accent : même police en graisse légère, sarcelle sur clair */
+/* Mot d'accent : même police et même graisse, sarcelle sur clair */
 em {
   font-style: normal;
 }
@@ -92,7 +97,7 @@ em {
 h1 em,
 h2 em,
 h3 em {
-  font-weight: 300;
+  font-weight: inherit;
   color: var(--accent);
 }
 
@@ -100,12 +105,19 @@ h3 em {
 .on-dark h1 em,
 .on-dark h2 em,
 .on-dark h3 em {
-  font-weight: 400;
+  font-weight: inherit;
   color: var(--gold);
 }
 
 p {
   text-wrap: pretty;
+}
+
+/* Textes justifiés : les mots restent toujours entiers, jamais coupés par un tiret */
+main :is(p, dd, li, blockquote) {
+  -webkit-hyphens: none;
+  hyphens: none;
+  text-wrap: wrap; /* lignes remplies au maximum : moins de blancs */
 }
 
 [lang='ar'] {

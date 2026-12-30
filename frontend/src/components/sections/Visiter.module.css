@@ -47,13 +47,16 @@
 
 .place {
   font-size: var(--h3);
-  line-height: 1;
+  line-height: 1.15;
   color: var(--ivory);
 }
 
 .cardText {
+  font-size: var(--t-texte);
+  line-height: 1.7;
   max-width: 30rem;
   color: var(--on-dark-2);
+  text-align: justify;
 }
 
 .facts {
@@ -69,7 +72,7 @@
 }
 
 .fact dt {
-  font-size: var(--step--2);
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -77,13 +80,15 @@
 }
 
 .fact dd {
+  font-size: var(--t-texte);
   color: var(--ivory);
+  text-align: justify;
 }
 
-/* ---- Points clés ---- */
+/* ---- Points clés : séparés par un trait (horizontal sur mobile, vertical ensuite) ---- */
 .highlights {
+  container-type: inline-size;
   display: grid;
-  gap: 2rem;
   margin-top: var(--block);
 }
 
@@ -91,19 +96,29 @@
   display: grid;
   align-content: start;
   gap: 0.75rem;
-  padding-top: 1.5rem;
+  padding-block: 1.75rem;
 }
 
+.highlight + .highlight {
+  border-top: 1px solid var(--line-strong);
+}
+
+/* La taille suit la largeur disponible : le titre tient toujours sur une ligne */
 .hlTitle {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  font-weight: 500;
-  line-height: 1.05;
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  font-size: min(var(--h3), 8.2cqi);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
   color: var(--teal);
 }
 
 .hlBody {
+  font-size: var(--t-carte);
+  line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 @media (min-width: 900px) {
@@ -114,7 +129,27 @@
 
   .highlights {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gutter);
+  }
+
+  .highlight {
+    padding: 0 clamp(1.25rem, 2.2vw, 2.5rem);
+  }
+
+  .hlTitle {
+    font-size: min(var(--h3), 2.2cqi);
+  }
+
+  .highlight:first-child {
+    padding-left: 0;
+  }
+
+  .highlight:last-child {
+    padding-right: 0;
+  }
+
+  .highlight + .highlight {
+    border-top: 0;
+    border-left: 1px solid var(--line-strong);
   }
 
   .fact {

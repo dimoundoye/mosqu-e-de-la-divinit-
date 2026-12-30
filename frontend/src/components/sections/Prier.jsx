@@ -10,9 +10,13 @@ import Pattern from '../ui/Pattern'
 import Reveal from '../ui/Reveal'
 import { cx } from '../../utils/helpers'
 import { useT } from '../../utils/useT'
+import { useVieMosquee } from '../../hooks/useVieMosquee'
+import FetesDiaporama from './FetesDiaporama'
 import s from './Prier.module.css'
 
 // PRIER — « Les Heures Sacrées » : les 5 prières, le Jumaah, les prières spéciales et propres
+// Les heures viennent du dashboard (API /vie-mosquee) ; la liste ci-dessous
+// sert de repli tant que l'API n'a pas répondu ou si elle est injoignable.
 const PRAYERS = [
   ['الفجر', 'Fajr', '05:45', images.fajrImg],
   ['الظهر', 'Dhuhr', '13:15', images.jumaaImg],
@@ -21,7 +25,18 @@ const PRAYERS = [
   ['العشاء', 'Isha', '20:45', images.ishaImg],
 ]
 
-// Prières spéciales (fêtes)
+// Photos des prières, livrées avec le site et retrouvées par clé
+const PRAYER_IMAGES = {
+  fajr: images.fajrImg,
+  dhuhr: images.jumaaImg,
+  asr: images.asrImg,
+  maghrib: images.maghribImg,
+  isha: images.ishaImg,
+}
+
+const JUMAAH_REPLI = 'Chaque vendredi à 14h00'
+
+// Prières spéciales : les deux fêtes, puis les prières propres à la mosquée
 const SPECIALS = [
   {
     ar: 'صَلَاة الفِطْر',
@@ -29,7 +44,8 @@ const SPECIALS = [
     sub: 'Eid al-Fitr',
     time: 'généralement à 9h00',
     img: koriteImg,
-    caption: 'Julli Korité · Eid al-Fitr · Familles en tenues de fête · Enfants, adultes, personnes âgées',
+    cadrage: '78%',
+    cadrageMobile: '26%', // personnages à gauche de la photo
   },
   {
     ar: 'صَلَاة الأَضْحَى',
@@ -37,49 +53,50 @@ const SPECIALS = [
     sub: 'Eid al-Adha',
     time: 'généralement à 9h00',
     img: tabaskiImg,
-    caption: 'Julli Tabaski · Eid al-Adha · Rassemblement familial · Toutes générations présentes',
+    cadrage: '8%', // garde la tête du bélier et les minarets
+    cadrageMobile: '56%',
   },
-]
-
-// Prières propres à la Mosquée de la Divinité
-const PROPRES = [
   {
-    img: fayfaatImg,
     ar: 'صَلَاة الفَيْفَات',
     name: 'Salatul Fayfaat',
-    when: 'Dernier vendredi du Ramadan, après le Jumaah',
+    time: 'Dernier vendredi du Ramadan, après le Jumaah',
     desc: 'Une prière de réparation. Pour les prières accomplies imparfaitement ou oubliées sans le vouloir, afin de les réparer devant Dieu.',
+    img: fayfaatImg,
+    cadrage: '100%', // bas de la photo : les fidèles en prière
+    zoom: 1.25, // agrandie depuis le bas : la foule remonte dans le cadre
   },
   {
-    img: tasbihImg,
     ar: 'صَلَاة التَّسْبِيح',
     name: 'Salatul Tasbih',
-    when: 'Dernier ou avant-dernier vendredi de décembre, après le Jumaah',
+    time: 'Dernier ou avant-dernier vendredi de décembre, après le Jumaah',
     desc: 'La prière de glorification. Allah pardonne vos péchés passés et futurs, grands et petits, oubliés ou intentionnels.',
+    img: tasbihImg,
+    cadrage: '30%',
   },
 ]
 
 export default function Prier() {
   const t = useT()
+  const vie = useVieMosquee()
+  const quotidiennes = (vie?.horaires || []).filter((h) => h.cle !== 'jumaah')
+  const prayers = quotidiennes.length
+    ? quotidiennes.map((h) => [h.nomArabe, h.nom, h.heure, PRAYER_IMAGES[h.cle]])
+    : PRAYERS
+  const jumaahHeure = vie?.horaires?.find((h) => h.cle === 'jumaah')?.heure || JUMAAH_REPLI
 
   return (
     <section id="prier" className={s.section} aria-labelledby="prier-title">
       <div className="container">
         <header className={s.head}>
-          <div className={s.headMain}>
-            <LineReveal as="h2" id="prier-title" className={s.title}>
-              <span>{t('La prière,')}</span>
-              <em>{t('au cœur du lieu.')}</em>
-            </LineReveal>
-          </div>
-          <Reveal as="p" className={s.intro} delay={0.15}>
-            {t('La Mosquée de la Divinité accueille les cinq prières quotidiennes et l’ensemble du calendrier islamique. Tous les fidèles sont les bienvenus.')}
-          </Reveal>
+          <LineReveal as="h2" id="prier-title" className={s.title}>
+            <span>{t('La prière,')}</span>
+            <em>{t('au cœur du lieu.')}</em>
+          </LineReveal>
         </header>
 
         {/* Les cinq prières quotidiennes */}
         <ol className={s.prayers}>
-          {PRAYERS.map(([ar, name, time, img], i) => (
+          {prayers.map(([ar, name, time, img], i) => (
             <Reveal as="li" className={cx(s.prayer, 'on-dark')} key={name} delay={i * 0.07}>
               {img ? <Img src={img} alt={name} className={s.prayerImg} /> : <span className={s.prayerImg} />}
               <span className={s.prayerShade} aria-hidden="true" />
@@ -95,6 +112,9 @@ export default function Prier() {
         </ol>
 
         {/* Jumaah — prière du vendredi */}
+        <h3 className={s.sousTitre}>
+          {t('Prière du')} <em>{t('vendredi')}</em>
+        </h3>
         <div className={s.jumaah}>
           <ParallaxImage
             src={images.jumaaImg}
@@ -110,7 +130,7 @@ export default function Prier() {
               </p>
               <div className={s.jumaahContent}>
                 <p className={s.jumaahLabel}>Jumaah</p>
-                <h3 className={s.jumaahTime}>{t('Chaque vendredi à 14h00')}</h3>
+                <p className={s.jumaahTime}>{t(jumaahHeure)}</p>
               </div>
             </div>
             <div className={s.jumaahNote}>
@@ -120,48 +140,13 @@ export default function Prier() {
           </Reveal>
         </div>
 
-        {/* Prières spéciales (fêtes) */}
-        <div className={s.group}>
-          <div className={s.cards}>
-            {SPECIALS.map((sp, i) => (
-              <Reveal as="article" className={s.card} key={sp.name} delay={i * 0.1}>
-                <div className={s.cardMedia}>
-                  <Img src={sp.img} alt={sp.name} />
-                </div>
-                <div className={s.cardBody}>
-                  <p className={s.cardAr} lang="ar" dir="rtl">
-                    {sp.ar}
-                  </p>
-                  <h4 className={s.cardName}>{sp.name}</h4>
-                  <p className={s.cardSub}>{sp.sub}</p>
-                  <p className={s.cardTime}>{t(sp.time)}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        {/* Prières propres à la Mosquée de la Divinité */}
-        <div className={s.group}>
-          <div className={s.cards}>
-            {PROPRES.map((p, i) => (
-              <Reveal as="article" className={s.card} key={p.name} delay={i * 0.1}>
-                <div className={s.cardMedia}>
-                  <Img src={p.img} alt={p.name} />
-                </div>
-                <div className={s.cardBody}>
-                  <p className={s.cardAr} lang="ar" dir="rtl">
-                    {p.ar}
-                  </p>
-                  <h4 className={s.cardName}>{p.name}</h4>
-                  <p className={s.cardWhen}>{t(p.when)}</p>
-                  <p className={s.cardDesc}>{t(p.desc)}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <h3 className={s.sousTitre}>
+          {t('Prières')} <em>{t('spéciales')}</em>
+        </h3>
       </div>
+
+      {/* Prières spéciales : diaporama bord à bord */}
+      <FetesDiaporama slides={SPECIALS} />
     </section>
   )
 }

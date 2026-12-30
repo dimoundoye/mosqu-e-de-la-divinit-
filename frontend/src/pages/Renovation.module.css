@@ -72,6 +72,7 @@
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .leadLight {
@@ -183,6 +184,7 @@
   font-style: normal;
   line-height: 1.35;
   color: var(--ink);
+  text-align: justify;
 }
 
 .vignette {
@@ -561,6 +563,7 @@
 
 .projectSummary {
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .works {
@@ -689,6 +692,7 @@
 
 .recapText p {
   color: var(--ink-2);
+  text-align: justify;
 }
 
 /* ============================================================
@@ -815,8 +819,8 @@
   font-size: var(--step-1);
   font-style: normal;
   line-height: 1.45;
-  text-align: left;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .leaderFoot {
@@ -868,7 +872,8 @@
 }
 
 .tributeTitle {
-  font-family: var(--font-display);
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
   font-size: var(--step-2);
   font-weight: 600;
   color: var(--ivory);
@@ -881,6 +886,7 @@
   font-style: normal;
   line-height: 1.45;
   color: var(--on-dark-2);
+  text-align: justify;
 }
 
 /* ============================================================
@@ -957,6 +963,7 @@
 .wayDesc {
   font-size: var(--step--1);
   color: var(--ink-2);
+  text-align: justify;
 }
 
 .wayNumber {
@@ -1064,6 +1071,8 @@
   font-style: normal;
   line-height: 1.4;
   color: var(--ink-2);
+  text-align: justify;
+  text-align-last: center;
 }
 
 .finaleActions {
@@ -1276,7 +1285,8 @@
 }
 
 .success h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
   font-size: var(--step-3);
   font-weight: 600;
   color: var(--teal);

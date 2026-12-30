@@ -2,6 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  --bas: clamp(3rem, 1.8rem + 4.5vw, 6rem); /* espace sous le texte */
   min-height: max(100vh, 42rem); /* repli : navigateurs sans unité svh */
   min-height: max(100svh, 42rem);
   overflow: hidden;
@@ -25,187 +26,81 @@
   will-change: transform;
 }
 
-/* Voiles de lisibilité : haut (navigation), bas et gauche (texte).
-   La vidéo passe par des plans très clairs (ciel, façades blanches). */
+/* Fondu vert sapin en bas, à la hauteur du texte, et voile neutre derrière le menu :
+   la vidéo passe par des plans très clairs (ciel, façades) où le blanc serait illisible. */
 .shade {
+  --texte: calc(var(--bas) + 14.5rem); /* du bas de l'écran au haut du titre */
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(7, 29, 32, 0.62) 0%, rgba(7, 29, 32, 0) 24%),
-    linear-gradient(0deg, rgba(7, 29, 32, 0.96) 0%, rgba(7, 29, 32, 0.72) 30%, rgba(7, 29, 32, 0.2) 62%, rgba(7, 29, 32, 0) 78%),
-    linear-gradient(90deg, rgba(7, 29, 32, 0.66) 0%, rgba(7, 29, 32, 0.15) 55%, rgba(7, 29, 32, 0) 75%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0, rgba(0, 0, 0, 0.42) 4rem, rgba(0, 0, 0, 0) 9rem),
+    linear-gradient(0deg, rgba(18, 62, 67, 0.95) 0, rgba(18, 62, 67, 0.85) calc(var(--texte) * 0.55), rgba(18, 62, 67, 0.66) var(--texte), rgba(18, 62, 67, 0) calc(var(--texte) + 10rem));
 }
 
 /* ---- Texte ---- */
-/* Le titre commence juste sous la ligne médiane de l'écran */
+/* Posé en bas de l'écran : titre, puis récit en dessous */
 .content {
   position: relative;
   flex: 1;
   display: grid;
-  align-content: start;
-  padding-top: calc(50vh + 1rem); /* repli : navigateurs sans unité svh */
-  padding-top: calc(max(50svh, 21rem) + 1rem);
-  padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  align-content: end;
+  padding-top: calc(var(--nav-height) + 12rem);
+  padding-bottom: var(--bas);
 }
 
 .copy {
   display: grid;
-  justify-items: start;
-  gap: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
-  max-width: 54rem;
+  gap: clamp(1.25rem, 1.05rem + 0.8vw, 1.9rem);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: var(--step--2);
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-}
-
-.star {
-  width: 1rem;
-  height: 1rem;
-  color: var(--gold);
+.aside {
+  display: grid;
+  gap: clamp(1.1rem, 0.95rem + 0.7vw, 1.6rem);
 }
 
 .title {
-  font-size: var(--h1);
-  font-weight: 500;
+  /* Toujours sur une ligne : sur petit écran, la taille suit la largeur disponible */
+  font-size: min(var(--step-5), calc((100vw - 2 * var(--gutter)) / 12.2));
+  white-space: nowrap;
   line-height: 1.06;
-  letter-spacing: -0.025em;
   color: var(--ivory);
 }
 
-/* Titre entièrement blanc : annule l'accent doré global des fonds sombres */
+/* Titre d'une seule couleur et d'une seule épaisseur : annule l'accent des titres de section */
 .hero .title em {
-  background: none;
+  font-weight: inherit;
   color: var(--ivory);
 }
 
+/* Trois écritures distinctes, comme dans les sections : Alata, Antic, puis Poppins */
 .subtitle {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.9rem;
-  font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  font-family: var(--font-subtitle);
+  font-size: min(0.875rem, calc((100vw - 2 * var(--gutter)) / 22.5)); /* sur une ligne, même sur mobile */
+  font-weight: 700;
+  line-height: 1.15;
   text-transform: uppercase;
-  color: var(--on-dark-2);
+  text-wrap: balance;
+  color: var(--gold);
 }
 
 .quote {
-  max-width: 38rem;
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-style: normal;
-  line-height: 1.35;
-  color: var(--on-dark-2);
-}
-
-.date {
-  color: var(--gold-soft);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.4rem;
-}
-
-/* ---- Repères chiffrés ---- */
-.statsWrap {
-  position: relative;
-  padding-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.stat {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  padding: 1.25rem 1.25rem 0 0;
-}
-
-.stat + .stat {
-  padding-left: clamp(1rem, 0.5rem + 1.5vw, 2rem);
-}
-
-.statNum {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
+  max-width: 44rem;
+  font-size: var(--t-texte);
+  font-weight: 400;
+  line-height: 1.85;
   color: var(--ivory);
+  text-align: justify;
 }
 
-.statLabel {
-  font-size: var(--step--2);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--on-dark-3);
+.quote strong {
+  font-weight: 600;
+  color: var(--gold); /* même or que le bouton « Faire un don » */
 }
 
-@media (max-width: 899px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat:nth-child(3) {
-    padding-left: 0;
-  }
-
-  .stat:nth-child(n + 3) {
-    padding-top: 1.1rem;
-    margin-top: 1.1rem;
-  }
-}
-
-@media (max-width: 559px) {
-  .quote {
-    font-size: var(--step-1);
-  }
-
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-
-  .actions > :first-child {
-    grid-column: 1 / -1;
-  }
-
-  /* Deux boutons côte à côte : libellés courts, sans pastille fléchée */
-  .secondary,
-  .actions > :nth-child(2) {
-    justify-content: center;
-    padding-inline: 0.75rem;
-    white-space: normal;
-    text-align: center;
-  }
-
-  .secondary > span:last-child,
-  .actions > :nth-child(2) > span:last-child {
-    display: none;
-  }
-
-  .shade {
-    background:
-      linear-gradient(180deg, rgba(7, 29, 32, 0.6) 0%, rgba(7, 29, 32, 0) 22%),
-      linear-gradient(0deg, rgba(7, 29, 32, 0.97) 0%, rgba(7, 29, 32, 0.8) 42%, rgba(7, 29, 32, 0.25) 72%, rgba(7, 29, 32, 0.1) 100%);
+/* Lettres espacées dès que la largeur le permet ; sur mobile, la ligne ne tiendrait plus */
+@media (min-width: 700px) {
+  .subtitle {
+    letter-spacing: 0.2em;
   }
 }

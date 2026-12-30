@@ -23,6 +23,8 @@ const Chantier = require('./chantier.model')
 const Responsable = require('./responsable.model')
 const MoyenPaiement = require('./moyenPaiement.model')
 const Don = require('./don.model')
+const Horaire = require('./horaire.model')
+const Evenement = require('./evenement.model')
 
 // ---- Sessions ----
 Utilisateur.hasMany(RefreshToken, { foreignKey: 'utilisateurId', as: 'sessions', onDelete: 'CASCADE' })
@@ -74,4 +76,6 @@ module.exports = {
   Responsable,
   MoyenPaiement,
   Don,
+  Horaire,
+  Evenement,
 }

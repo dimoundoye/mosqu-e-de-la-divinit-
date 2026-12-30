@@ -5,7 +5,9 @@
 .line {
   display: block;
   overflow: hidden;
-  /* marge pour les jambages et l'italique de la serif */
+  /* marges pour les accents des capitales et les jambages */
+  padding-top: 0.12em;
+  margin-top: -0.12em;
   padding-bottom: 0.16em;
   margin-bottom: -0.16em;
   padding-right: 0.08em;

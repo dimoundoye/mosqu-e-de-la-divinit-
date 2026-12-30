@@ -55,6 +55,7 @@
   font-weight: 500;
   line-height: 1.05;
   color: var(--teal);
+  text-align: justify;
 }
 
 .legacyBody {
@@ -64,6 +65,7 @@
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--ink-2);
+  text-align: justify;
 }
 
 /* ---- Compteurs ---- */
@@ -173,6 +175,7 @@
   font-style: normal;
   line-height: 1.5;
   color: var(--on-dark-2);
+  text-align: justify;
 }
 
 .mediaGrid {
@@ -232,6 +235,7 @@
 
 .mediaCard p {
   color: var(--on-dark-2);
+  text-align: justify;
 }
 
 .progress {

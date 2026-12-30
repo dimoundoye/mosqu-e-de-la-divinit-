@@ -1,13 +1,8 @@
 // Navigation du site : libellé (texte source FR, traduit par t()) + destination.
 
-// Une seule navigation pour tout le site : sections de l'accueil, puis pages.
-// Le logo ramène à l'accueil.
+// Uniquement les pages : les ancres vers les sections de l'accueil restent dans le pied de page.
 export const NAV_LINKS = [
-  ['Histoire', '/#histoire'],
-  ['Visiter', '/#visiter'],
-  ['Prier', '/#prier'],
-  ['Le Message', '/#message'],
-  ['Communauté', '/#communaute'],
+  ['Accueil', '/'],
   ['Rénovation', '/renovation'],
   ['Patrimoine', '/patrimoine'],
   ['Boutique', '/boutique'],
